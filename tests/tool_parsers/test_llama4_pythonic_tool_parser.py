@@ -92,6 +92,18 @@ TEST_CASES = [
         False, SIMPLE_FUNCTION_OUTPUT, [SIMPLE_FUNCTION_CALL], id="simple_nonstreaming"
     ),
     pytest.param(
+        False,
+        "[lookup(_id='42', collection='books')]",
+        [FunctionCall(name="lookup", arguments='{"_id": "42", "collection": "books"}')],
+        id="leading_underscore_keyword",
+    ),
+    pytest.param(
+        False,
+        "[_lookup(collection='books')]",
+        [FunctionCall(name="_lookup", arguments='{"collection": "books"}')],
+        id="leading_underscore_tool",
+    ),
+    pytest.param(
         True,
         MORE_TYPES_FUNCTION_OUTPUT,
         [MORE_TYPES_FUNCTION_CALL],
